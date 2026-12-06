@@ -44,7 +44,7 @@
             from signal to screen.
           </h1>
           <p class="hero-intro">
-            I design and operate live television infrastructure. My work spans multicast and SRT transport, GPU transcoding, CDN delivery, and playback on the devices viewers use.
+            I build and operate live television systems, from satellite and multicast ingest through SRT transport, GPU transcoding, CDN delivery, and playback.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#contact">
@@ -112,24 +112,27 @@
       <section class="section selected-work" id="work" aria-labelledby="work-title">
         <div class="section-heading">
           <p class="section-kicker">Selected work / 01</p>
-          <h2 id="work-title">Three problems across the live video chain.</h2>
+          <h2 id="work-title">Live systems. Real outcomes.</h2>
         </div>
-        <p class="work-intro">A network design, a playback diagnosis, and a release tested on hardware. Examples are anonymized.</p>
+        <p class="work-intro">From restoring a customer’s live feeds to testing protected playback and TV updates on real devices. Client details are anonymized.</p>
         <div class="work-grid">
           <article class="work-card" id="transport">
-            <p class="work-label">01 / Transmission design</p>
-            <h3>24 channels to six RF headends</h3>
-            <p>Designed a centralized contribution path that could feed remote sites while letting them keep their existing coax distribution.</p>
-            <ol class="signal-flow" aria-label="Conceptual signal path">
-              <li>Central ingest</li><li>SRT over IP</li><li>Remote IP-to-QAM</li><li>Existing coax</li>
-            </ol>
+            <p class="work-label">01 / Production incident</p>
+            <h3>Restoring live SRT feeds</h3>
+            <p>A customer’s live feeds stopped connecting even though the encoding service reported that it was running.</p>
+            <p class="work-result"><strong>Verified:</strong> The feeds returned after reloading matching NVIDIA components. No SRT configuration changes were needed.</p>
             <details>
-              <summary>Design and tradeoffs</summary>
-              <p>I separated transport from local RF delivery so operators could distinguish a feed loss from a last-mile issue. The design covered IP-to-QAM integration and remote support. The diagram is conceptual, not an as-built network or a claim that all six sites were deployed.</p>
+              <summary>Diagnosis and operating context</summary>
+              <p>Ubuntu logs showed an unattended update had installed new NVIDIA libraries while the previous kernel module was still loaded. I confirmed the mismatch, rebooted to load the matching driver, and checked that the live feeds came back.</p>
+              <p>My broader transmission work includes programming satellite receivers, designing multicast networks, operating GPU transcoding, troubleshooting SRT handshakes, and working with ATX IP-to-QAM equipment.</p>
+              <ol class="signal-flow" aria-label="Illustrative television transmission workflow">
+                <li>Satellite receiver</li><li>Multicast IP</li><li>GPU transcoder</li><li>SRT transport</li><li>RF headend</li>
+              </ol>
+              <p class="signal-caption">Illustrates the disciplines I work across, not the affected customer’s topology.</p>
             </details>
           </article>
           <article class="work-card" id="playback">
-            <p class="work-label">02 / Incident diagnosis</p>
+            <p class="work-label">02 / Playback pilot</p>
             <h3>Restoring protected Roku playback</h3>
             <p>A Roku pilot could retrieve the manifest but could not play protected channels. I isolated the failure to the license request rather than changing the CDN or stream format.</p>
             <p class="work-result"><strong>Verified:</strong> Protected channels played on a physical Roku after an API-only rollout.</p>
@@ -139,13 +142,13 @@
             </details>
           </article>
           <article class="work-card" id="release">
-            <p class="work-label">03 / Release engineering</p>
+            <p class="work-label">03 / Production release</p>
             <h3>Updating TV apps without another login</h3>
-            <p>Prepared signed releases for multiple Android TV distribution paths, including a managed-installation variant. Tested in-place upgrades instead of relying on fresh installs.</p>
+            <p>Published a signed TV app update and tested in-place upgrades rather than relying on fresh installs. I also tested a separately managed variant on office hardware.</p>
             <p class="work-result"><strong>Verified:</strong> Onn and Fire TV test devices kept their sign-in and played live channels after the update.</p>
             <details>
               <summary>How I reduced rollout risk</summary>
-              <p>I kept signing and enrollment continuity, tested both device families, and preserved the previous general sideload build. Testing the managed variant on office devices was a pilot, not a fleet rollout.</p>
+              <p>I kept the previous sideload build available and verified that upgrades retained sign-in. For the managed variant, I checked enrollment continuity on office devices; that was a pilot, not a fleet rollout.</p>
             </details>
           </article>
         </div>
