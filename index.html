@@ -6,13 +6,14 @@
     <title>Andrew Collier | Streaming, Network &amp; Systems Engineering</title>
     <meta
       name="description"
-      content="Independent technology consulting and engineering across streaming infrastructure, multicast networks, Linux servers, applications, APIs, and complex technical projects."
+      content="Selected engineering work by Andrew Collier, from multicast and SRT transport to live streaming reliability and connected-TV releases."
     />
     <meta name="theme-color" content="#061019" />
-    <meta property="og:title" content="Collier IT | Systems That Work" />
+    <meta property="og:title" content="Andrew Collier | Live Video &amp; Network Engineering" />
+    <link rel="canonical" href="https://collierit.com/" />
     <meta
       property="og:description"
-      content="Streaming infrastructure, network engineering, servers, applications, and hands-on technical project delivery."
+      content="Live streaming and network engineering case studies, plus an interactive HLS troubleshooting lab."
     />
     <meta property="og:type" content="website" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -26,8 +27,8 @@
         </a>
 
         <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#work">Selected work</a>
           <a href="#capabilities">Capabilities</a>
-          <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
         </nav>
       </header>
@@ -39,21 +40,17 @@
             <span>— Independent technology consultant &amp; engineer</span>
           </p>
           <h1>
-            Streaming infrastructure.<br />
-            Networks. Systems<br />
-            that work.
+            Live video systems,<br />
+            from signal to screen.
           </h1>
           <p class="hero-intro">
-            I design, build, and improve the technology behind video delivery,
-            business networks, servers, and modern applications.
+            I design and operate live television infrastructure. My work spans multicast and SRT transport, GPU transcoding, CDN delivery, and playback on the devices viewers use.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#contact">
               Start a conversation <span aria-hidden="true">↗</span>
             </a>
-            <a class="button button-secondary" href="#capabilities">
-              View capabilities <span aria-hidden="true">↓</span>
-            </a>
+            <a class="button button-secondary" href="#work">See selected work <span aria-hidden="true">&darr;</span></a>
           </div>
           <a class="hero-email" href="mailto:andrew@collierit.com">
             andrew@collierit.com
@@ -112,9 +109,59 @@
         </div>
       </section>
 
+      <section class="section selected-work" id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <p class="section-kicker">Selected work / 01</p>
+          <h2 id="work-title">Three problems across the live video chain.</h2>
+        </div>
+        <p class="work-intro">A network design, a playback diagnosis, and a release tested on hardware. Examples are anonymized.</p>
+        <div class="work-grid">
+          <article class="work-card" id="transport">
+            <p class="work-label">01 / Transmission design</p>
+            <h3>24 channels to six RF headends</h3>
+            <p>Designed a centralized contribution path that could feed remote sites while letting them keep their existing coax distribution.</p>
+            <ol class="signal-flow" aria-label="Conceptual signal path">
+              <li>Central ingest</li><li>SRT over IP</li><li>Remote IP-to-QAM</li><li>Existing coax</li>
+            </ol>
+            <details>
+              <summary>Design and tradeoffs</summary>
+              <p>I separated transport from local RF delivery so operators could distinguish a feed loss from a last-mile issue. The design covered IP-to-QAM integration and remote support. The diagram is conceptual, not an as-built network or a claim that all six sites were deployed.</p>
+            </details>
+          </article>
+          <article class="work-card" id="playback">
+            <p class="work-label">02 / Incident diagnosis</p>
+            <h3>Restoring protected Roku playback</h3>
+            <p>A Roku pilot could retrieve the manifest but could not play protected channels. I isolated the failure to the license request rather than changing the CDN or stream format.</p>
+            <p class="work-result"><strong>Verified:</strong> Protected channels played on a physical Roku after an API-only rollout.</p>
+            <details>
+              <summary>What I changed</summary>
+              <p>I reused the existing license service, kept the change limited to the affected client’s authorization path, and tested actual playback, not just a successful manifest response.</p>
+            </details>
+          </article>
+          <article class="work-card" id="release">
+            <p class="work-label">03 / Release engineering</p>
+            <h3>Updating TV apps without another login</h3>
+            <p>Prepared signed releases for multiple Android TV distribution paths, including a managed-installation variant. Tested in-place upgrades instead of relying on fresh installs.</p>
+            <p class="work-result"><strong>Verified:</strong> Onn and Fire TV test devices kept their sign-in and played live channels after the update.</p>
+            <details>
+              <summary>How I reduced rollout risk</summary>
+              <p>I kept signing and enrollment continuity, tested both device families, and preserved the previous general sideload build. Testing the managed variant on office devices was a pilot, not a fleet rollout.</p>
+            </details>
+          </article>
+        </div>
+        <aside class="work-lab">
+          <div>
+            <p class="work-label">Interactive work sample</p>
+            <h3>A 200 response doesn’t mean the stream is healthy.</h3>
+            <p>Compare three synthetic HLS traces and see how playlist movement and segment availability lead to different next steps. No account or installation required.</p>
+          </div>
+          <a class="button button-secondary" href="lab/">Run the HLS triage lab <span aria-hidden="true">&rarr;</span></a>
+        </aside>
+      </section>
+
       <section class="section capabilities-section" id="capabilities">
         <div class="section-heading">
-          <p class="section-kicker">Capabilities / 01</p>
+          <p class="section-kicker">Capabilities / 02</p>
           <h2>One technical partner.<br />The whole system.</h2>
         </div>
 
@@ -122,7 +169,7 @@
           <p>
             The hardest technology problems rarely stay inside one box. I work
             comfortably across infrastructure, networking, video, software,
-            and operations—so the solution accounts for how everything
+            and operations, so the solution accounts for how everything
             connects.
           </p>
         </div>
@@ -132,7 +179,7 @@
             <span class="card-number">01</span>
             <h3>Streaming &amp; OTT</h3>
             <p>
-              Design and operation across the complete video path—from
+              Design and operation across the complete video path, from
               multicast ingest and transcoding through delivery, playback, and
               the program guide.
             </p>
@@ -186,7 +233,7 @@
             <h3>Applications &amp; APIs</h3>
             <p>
               Web, mobile, and TV experiences shaped around real operating
-              needs—with practical APIs and tooling behind them.
+              needs, with practical APIs and tooling behind them.
             </p>
             <ul aria-label="Application and API technologies">
               <li>Android TV</li>
@@ -202,11 +249,11 @@
 
       <section class="section experience-section" id="experience">
         <div class="experience-copy">
-          <p class="section-kicker">Experience / 02</p>
+          <p class="section-kicker">Experience / 03</p>
           <h2>Hands-on ownership from headend to handset.</h2>
           <p class="experience-intro">
             Since 2020, my work has centered on end-to-end technical ownership
-            in live television streaming—spanning networks, servers, video
+            in live television streaming, spanning networks, servers, video
             workflows, CDN delivery, DRM, guide data, administration systems,
             and customer-facing applications.
           </p>
@@ -234,56 +281,6 @@
         </aside>
       </section>
 
-      <section class="section services-section" id="services">
-        <div class="services-title">
-          <p class="section-kicker">Technical work / 03</p>
-          <h2>Bring me the complicated part.</h2>
-          <p>
-            My work is usually at its most valuable where infrastructure,
-            media systems, software, and operations overlap—and where solving
-            the problem requires understanding more than one layer of the stack.
-          </p>
-        </div>
-
-        <div class="project-list">
-          <div class="project-item">
-            <span>01</span><strong>Streaming workflow architecture</strong>
-          </div>
-          <div class="project-item">
-            <span>02</span
-            ><strong>Multicast and network troubleshooting</strong>
-          </div>
-          <div class="project-item">
-            <span>03</span
-            ><strong>Server, GPU, and headend deployments</strong>
-          </div>
-          <div class="project-item">
-            <span>04</span><strong>CDN and playback optimization</strong>
-          </div>
-          <div class="project-item">
-            <span>05</span
-            ><strong>Admin platform and application improvements</strong>
-          </div>
-          <div class="project-item">
-            <span>06</span
-            ><strong>Technical audits, documentation, and handoffs</strong>
-          </div>
-        </div>
-
-        <div class="ai-note">
-          <span class="ai-marker">AI</span>
-          <div>
-            <h3>Modern tools, experienced judgment.</h3>
-            <p>
-              I use AI-assisted workflows to accelerate investigation,
-              documentation, prototyping, and implementation—while keeping
-              architecture, security, testing, and final decisions grounded in
-              hands-on technical judgment.
-            </p>
-          </div>
-        </div>
-      </section>
-
       <section class="contact-section" id="contact">
         <p class="section-kicker">Start a conversation / 04</p>
         <h2>Have a system to build,<br />improve, or untangle?</h2>
@@ -299,10 +296,7 @@
             <i aria-hidden="true">↗</i>
           </a>
         </div>
-        <p class="location-line">
-          Based in Arizona <span>•</span> Remote nationwide
-          <span>•</span> Open to relocation
-        </p>
+        <p class="location-line">Based in Arizona <span aria-hidden="true">·</span> <a href="https://github.com/acollier419">GitHub</a></p>
       </section>
 
       <footer class="site-footer">
