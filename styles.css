@@ -1118,3 +1118,27 @@ section[id] {
     opacity: 0;
   }
 }
+
+/* Selected work and shared keyboard affordances */
+:focus-visible { outline: 2px solid var(--cyan-soft); outline-offset: 4px; }
+.selected-work { border-bottom: 1px solid var(--hairline); }
+.work-intro, .work-card p, .work-lab p { color: #b4c0c6; line-height: 1.6; }
+.work-intro { margin-top: 1rem; max-width: 62ch; }
+.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+.work-card { background: var(--ink-raised); border: 1px solid var(--hairline); border-top-color: #2e6170; border-radius: .7rem; padding: clamp(1.1rem, 2vw, 1.8rem); }
+.work-card h3, .work-lab h3 { font-size: clamp(1.25rem, 1.8vw, 1.65rem); line-height: 1.16; margin: .65rem 0 .85rem; }
+.work-card .work-label, .work-lab .work-label { color: var(--cyan-soft); letter-spacing: .07em; font-size: .78rem; text-transform: uppercase; font-weight: 700; margin: 0; }
+.work-card strong { color: var(--paper); }
+.work-card summary { color: var(--cyan-soft); cursor: pointer; font-weight: 600; line-height: 1.5; }
+.work-card details { margin-top: 1.15rem; }
+.work-card details p { font-size: .95rem; margin-bottom: 0; }
+.work-result { border-left: 2px solid #337181; padding-left: .7rem; }
+.signal-flow { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; margin: 1rem 0; }
+.signal-flow li { border: 1px solid #34535f; color: var(--paper); border-radius: .3rem; padding: .28rem .46rem; font-size: .83rem; }
+.work-lab { margin-top: 1.25rem; display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: clamp(1.1rem, 3vw, 2rem); border-radius: .7rem; border: 1px solid #34535f; background: #0e232f; }
+.work-lab p:last-child { margin-bottom: 0; max-width: 62ch; }
+.work-lab .button { flex-shrink: 0; white-space: normal; }
+.location-line a { color: var(--cyan-soft); text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 960px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 660px) { .work-grid { grid-template-columns: 1fr; } .work-lab { flex-direction: column; align-items: flex-start; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

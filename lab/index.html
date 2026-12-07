@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HLS Triage Lab | Collier IT</title>
+<meta name="description" content="Diagnose three synthetic HLS traces using playlist sequence and segment availability.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="lab.css"></head>
+<body><main class="lab">
+<a class="back" href="../#work">← Collier IT / Selected work</a>
+<header><p class="section-kicker">Interactive work sample / Live video reliability</p><h1>HLS Triage Lab</h1>
+<p class="lead">All three playlists return HTTP 200. Which one is actually delivering new video?</p>
+<p class="muted">Choose a synthetic trace. The same diagnostic reads each playlist and compares the latest referenced segment’s HTTP status. No live streams or client data.</p></header>
+<section aria-labelledby="scenario-title" class="panel">
+<h2 id="scenario-title">1. Choose a trace</h2>
+<div class="choices" aria-label="Synthetic trace">
+<button type="button" data-scenario="healthy" aria-pressed="true">Healthy control</button>
+<button type="button" data-scenario="stalled" aria-pressed="false">Stalled playlist</button>
+<button type="button" data-scenario="missing" aria-pressed="false">Missing segment</button>
+</div></section>
+<noscript><p>This interactive sample needs JavaScript. <a href="https://github.com/acollier419/collierit-site/tree/main/lab">Read the lab source</a> instead.</p></noscript>
+<section class="panel" aria-labelledby="decision-title">
+<h2 id="decision-title">2. Read the diagnosis</h2>
+<div id="decision" role="status" aria-atomic="true">
+<p id="verdict"></p><p id="reason"></p><p><strong>Operator’s next check</strong><br><span id="next"></span></p>
+</div>
+</section>
+<section class="panel" aria-labelledby="evidence-title">
+<h2 id="evidence-title">3. Inspect the evidence</h2>
+<div class="samples"><div><h3 id="before-label">Earlier playlist</h3><pre id="before"></pre></div>
+<div><h3 id="after-label">Latest playlist</h3><pre id="after"></pre></div></div>
+<p class="muted">This lab checks ordinary live media playlists with complete segments. It does not analyze master or low-latency playlists, decode media, validate DRM, or prove end-to-end playback.</p>
+</section>
+<footer><a class="back" href="https://github.com/acollier419/collierit-site/tree/main/lab">Source and tests on GitHub →</a></footer>
+</main><script type="module" src="app.js"></script></body></html>

@@ -1,0 +1,19 @@
+.lab { width: min(64rem, 100% - 2.25rem); margin: 0 auto; padding: clamp(1.6rem,5vw,4rem) 0; }
+.lab header { margin: 2rem 0 1.5rem; }
+.lab h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1; margin: .6rem 0 1rem; }
+.lab h2 { font-size: 1.12rem; margin: 0 0 .8rem; }
+.lab h3 { font-size: .95rem; margin: 0 0 .55rem; }
+.lab .muted { color: #b4c0c6; line-height: 1.55; }
+.lab .lead { font-size: clamp(1.1rem,2.2vw,1.4rem); line-height: 1.4; }
+.lab .back { color: var(--cyan-soft); text-decoration: underline; text-underline-offset: .18em; }
+.lab .panel { border: 1px solid #315060; background: #0d1d28; border-radius: .7rem; margin-bottom: 1rem; padding: clamp(1rem,3vw,1.6rem); }
+.lab .choices { display: flex; flex-wrap: wrap; gap: .6rem; }
+.lab button { background: #142b39; border: 1px solid #547383; color: var(--paper); border-radius: .35rem; padding: .65rem .9rem; cursor: pointer; font: inherit; min-height: 44px; }
+.lab button[aria-pressed=true] { background: var(--cyan-soft); color: var(--ink); border-color: var(--cyan-soft); font-weight: 700; }
+.lab #verdict { color: var(--cyan-soft); font-weight: 700; font-size: 1.35rem; margin: .5rem 0; }
+.lab #decision p { line-height: 1.5; }
+.lab #decision p:last-child { margin-bottom: 0; }
+.lab .samples { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem; }
+.lab pre { background: #07131c; border: 1px solid #29414c; border-radius: .35rem; overflow: auto; padding: .9rem; font-size: .87rem; line-height: 1.45; margin: 0; color: #d8e4e8; }
+.lab footer { padding: .5rem 0; }
+@media (max-width: 600px) { .lab .samples { grid-template-columns: 1fr; } }
